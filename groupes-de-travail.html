@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rejoindre un groupe de travail | La Grange</title>
+  <meta name="description" content="Vie associative, programmation, recherche des financements et du lieu : rejoignez un groupe de travail de La Grange et aidez-nous à ouvrir le café associatif de La Rochelle." />
+  <meta property="og:title" content="Rejoindre un groupe de travail de La Grange" />
+  <meta property="og:description" content="Trois groupes de travail pour passer des idées à l'action et ouvrir ensemble le café associatif de La Rochelle." />
+  <meta property="og:url" content="https://asso-lagrange.fr/groupes-de-travail.html" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="Photos/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gt-form { max-width: 720px; }
+    .gt-form[hidden] { display: none; }
+    .gt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .gt-fieldset { border: 0; display: flex; flex-direction: column; gap: .75rem; }
+    .gt-fieldset legend { font-weight: 700; font-size: .9rem; color: var(--green); margin-bottom: .4rem; }
+    .gt-choice { display: flex; gap: .9rem; align-items: flex-start; border: 1.5px solid var(--cream-dark); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--cream); cursor: pointer; transition: border-color .2s, background .2s; }
+    .gt-choice:hover { border-color: var(--terracotta); }
+    .gt-choice input { margin-top: .35rem; accent-color: var(--terracotta); width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+    .gt-choice:has(input:checked) { border-color: var(--terracotta); background: #FFF8F3; }
+    .gt-choice strong { display: block; color: var(--green); font-size: 1.05rem; margin-bottom: .2rem; }
+    .gt-choice span { display: block; font-size: .95rem; color: var(--text-light); line-height: 1.55; }
+    .gt-hint { font-size: .85rem; color: var(--text-light); }
+    .gt-success { max-width: 720px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 2rem; border-left: 4px solid var(--terracotta); }
+    .gt-success h2 { color: var(--terracotta); margin-bottom: .75rem; }
+    .gt-success p + p { margin-top: .75rem; }
+    @media (max-width: 600px) { .gt-row { grid-template-columns: 1fr; } }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F848WYMJCL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F848WYMJCL');
+  </script>
+</head>
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="header-logo" aria-label="La Grange — retour à l'accueil">
+        <img src="Photos/logo.png" alt="Logo La Grange" height="52" />
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu de navigation">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="le-projet.html">Le projet</a></li>
+          <li><a href="les-tablees.html">Les Tablées</a></li>
+          <li><a href="adherer.html">Adhérer</a></li>
+          <li><a href="faire-un-don.html">Faire un don</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="rejoindre">
+      <div class="container">
+        <p class="event-date">Après l'assemblée générale du 29 novembre</p>
+        <h1 class="section-title">Rejoindre un groupe de travail</h1>
+        <p class="section-intro">
+          Pour passer des idées à l'action, trois groupes de travail se sont constitués à l'issue de l'AG. Ils sont ouverts à toutes et tous, que vous ayez été là le 29 ou non. Choisissez celui qui vous parle, et on vous ajoute au groupe WhatsApp correspondant.
+        </p>
+
+        <form id="gt-form" class="contact-form gt-form" action="BREVO_FORM_URL" method="post" target="brevo-frame">
+          <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" aria-hidden="true" />
+          <input type="hidden" name="locale" value="fr" />
+
+          <div class="gt-row">
+            <div class="form-group">
+              <label for="gt-prenom">Prénom</label>
+              <input type="text" id="gt-prenom" name="PRENOM" required autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="gt-nom">Nom</label>
+              <input type="text" id="gt-nom" name="NOM" required autocomplete="family-name" />
+            </div>
+          </div>
+
+          <div class="gt-row">
+            <div class="form-group">
+              <label for="gt-email">Email</label>
+              <input type="email" id="gt-email" name="EMAIL" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="gt-tel">Téléphone</label>
+              <input type="tel" id="gt-tel" name="WHATSAPP" required autocomplete="tel" placeholder="06 12 34 56 78" />
+              <span class="gt-hint">Pour vous ajouter au groupe WhatsApp.</span>
+            </div>
+          </div>
+
+          <fieldset class="gt-fieldset">
+            <legend>Quel groupe voulez-vous rejoindre&nbsp;?</legend>
+
+            <label class="gt-choice">
+              <input type="radio" name="GROUPE_TRAVAIL" value="1" data-label="Vie associative" required />
+              <div>
+                <strong>🌱 Vie associative</strong>
+                <span>Pour faire vivre le collectif La Grange au quotidien&nbsp;: accueil des nouveaux membres, organisation de la vie de l'association, communication, convivialité, mobilisation des adhérent·es sur certains projets…</span>
+              </div>
+            </label>
+
+            <label class="gt-choice">
+              <input type="radio" name="GROUPE_TRAVAIL" value="2" data-label="Programmation" />
+              <div>
+                <strong>🎭 Programmation</strong>
+                <span>Pour concrétiser les idées qui ont émergé à l'AG et continuer à faire connaître l'association&nbsp;: Tablées, événements, etc., jusqu'à l'ouverture du café.</span>
+              </div>
+            </label>
+
+            <label class="gt-choice">
+              <input type="radio" name="GROUPE_TRAVAIL" value="3" data-label="Recherche des financements et du lieu" />
+              <div>
+                <strong>🏡 Recherche des financements et du lieu</strong>
+                <span>Pour travailler concrètement sur l'ouverture du café&nbsp;: recherche d'un lieu adapté, identification de financements, montage de dossiers, recherche de partenaires et mécènes…</span>
+              </div>
+            </label>
+          </fieldset>
+
+          <div>
+            <button type="submit" class="btn btn-primary">Je rejoins ce groupe</button>
+          </div>
+        </form>
+        <iframe name="brevo-frame" style="display:none" aria-hidden="true" title=""></iframe>
+
+        <div id="gt-success" class="gt-success" role="status" hidden>
+          <h2>Merci&nbsp;! 🙌</h2>
+          <p>Votre demande pour rejoindre le groupe <strong id="gt-success-group"></strong> est bien enregistrée.</p>
+          <p>On vous ajoute très vite au groupe WhatsApp. Avançons concrètement tous ensemble&nbsp;!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════ -->
+  <footer class="site-footer" aria-label="Pied de page">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="footer-name">Association La Grange – La Rochelle</p>
+          <p><a href="mailto:contact@asso-lagrange.fr">contact@asso-lagrange.fr</a></p>
+        </div>
+      </div>
+      <p class="footer-rna">Association loi 1901 – RNA W173011277</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('gt-form');
+      form.addEventListener('submit', function () {
+        var choice = form.querySelector('input[name="GROUPE_TRAVAIL"]:checked');
+        document.getElementById('gt-success-group').textContent = '« ' + (choice ? choice.getAttribute('data-label') : '') + ' »';
+        window.setTimeout(function () {
+          form.hidden = true;
+          var ok = document.getElementById('gt-success');
+          ok.hidden = false;
+          ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 300);
+      });
+    })();
+  </script>
+</body>
+</html>
