@@ -75,9 +75,10 @@
           Pour passer des idées à l'action, trois groupes de travail se sont constitués à l'issue de l'AG. Ils sont ouverts à toutes et tous, que vous ayez été là le 29 ou non. Choisissez celui qui vous parle, et on vous ajoute au groupe WhatsApp correspondant.
         </p>
 
-        <form id="gt-form" class="contact-form gt-form" action="BREVO_FORM_URL" method="post" target="brevo-frame">
+        <form id="gt-form" class="contact-form gt-form" action="https://77e5385c.sibforms.com/serve/MUIFAHAnDHb1J8M8PEB8k6D8Og-8RjjJlbqOAJ5N36OjXR9pSdhPyo-q2E9hKBGTYp0CDKb71iZRc33aszH64e_DC8dW3adv-22h8siMF81R4z9kC3xY7-C2U34u0Yvr6oAJWhNsaWH1RbUqseWP2HGdK_JWD-eVw8hKHmQnC8z39gnsvhHuWRs7Pg8YzekJL4sRkQKr3gsLtdw47g==" method="post" target="brevo-frame">
           <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" aria-hidden="true" />
           <input type="hidden" name="locale" value="fr" />
+          <input type="hidden" name="WHATSAPP__COUNTRY_CODE" value="+33" />
 
           <div class="gt-row">
             <div class="form-group">
@@ -163,6 +164,13 @@
     (function () {
       var form = document.getElementById('gt-form');
       form.addEventListener('submit', function () {
+        // Brevo attend le numéro sans indicatif (+33 est envoyé à part) : 06 12 34 56 78 -> 612345678
+        var tel = document.getElementById('gt-tel');
+        var n = tel.value.replace(/[^\d+]/g, '');
+        if (n.indexOf('+33') === 0) n = n.slice(3);
+        else if (n.indexOf('0033') === 0) n = n.slice(4);
+        if (n.charAt(0) === '0') n = n.slice(1);
+        tel.value = n;
         var choice = form.querySelector('input[name="GROUPE_TRAVAIL"]:checked');
         document.getElementById('gt-success-group').textContent = '« ' + (choice ? choice.getAttribute('data-label') : '') + ' »';
         window.setTimeout(function () {
